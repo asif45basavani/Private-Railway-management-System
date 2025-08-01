@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Trains</title>
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1601398575643-d7c81ddf37b4?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.75);
+            margin: 5% auto;
+            padding: 30px;
+            width: 60%;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        form {
+            margin-bottom: 40px;
+        }
+
+        select, button {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            margin: 10px;
+            border: none;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        a.book-btn {
+            background-color: #007bff;
+            padding: 8px 14px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a.book-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Search for Trains</h1>
+
+        <form method="POST" action="{{ url_for('search_trains') }}">
+            <label for="source">From:</label>
+            <select name="source" id="source" required>
+                <option value="">--Select Source--</option>
+                <option value="BASAVANI">BASAVANI</option>
+                <option value="TIRTHAHALLI">TIRTHAHALLI</option>
+                <option value="SHIVAMOGGA">SHIVAMOGGA</option>
+                <option value="KOPPA">KOPPA</option>
+                <option value="SAKLESHPURA">SAKLESHPURA</option>
+                <option value="MUDIGERE">MUDIGERE</option>
+                <option value="HASANA">HASANA</option>
+            </select>
+
+            <label for="destination">To:</label>
+            <select name="destination" id="destination" required>
+                <option value="">--Select Destination--</option>
+                <option value="BASAVANI">BASAVANI</option>
+                <option value="TIRTHAHALLI">TIRTHAHALLI</option>
+                <option value="SHIVAMOGGA">SHIVAMOGGA</option>
+                <option value="KOPPA">KOPPA</option>
+                <option value="SAKLESHPURA">SAKLESHPURA</option>
+                <option value="MUDIGERE">MUDIGERE</option>
+                <option value="HASANA">HASANA</option>
+            </select>
+
+            <button type="submit">Search Trains</button>
+        </form>
+
+        {% if trains %}
+            <table>
+                <tr>
+                    <th>Train Name</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Seats</th>
+                    <th>Food</th>
+                    <th>Book</th>
+                </tr>
+                {% for train in trains %}
+                <tr>
+                    <td>{{ train.name }}</td>
+                    <td>{{ train.route }}</td>
+                    <td>{{ train.departure_time }}</td>
+                    <td>{{ train.available_seats }}</td>
+                    <td>{{ train.food_available }}</td>
+                    <td><a class="book-btn" href="{{ url_for('book', train_id=train.id) }}">Book</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No trains available for this route.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

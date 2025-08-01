@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Train Results</title>
+</head>
+<body>
+    <h2>Available Trains from {{ source }} to {{ destination }}</h2>
+    {% if trains %}
+        <ul>
+        {% for train in trains %}
+            <li>{{ train[1] }} — Route: {{ train[6] }} — Seats Available: {{ train[5] }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No trains found.</p>
+    {% endif %}
+</body>
+</html>

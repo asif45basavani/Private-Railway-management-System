@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ train.name }} - Train Details</title>
+    <style>
+        body {
+            background: #f7faff;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 30px;
+        }
+        .train-box {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #007BFF;
+            text-align: center;
+        }
+        .info {
+            margin: 15px 0;
+            font-size: 16px;
+        }
+        .route {
+            background: #e7f1ff;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .station {
+            display: inline-block;
+            background: #007BFF;
+            color: #fff;
+            padding: 6px 12px;
+            margin: 6px 6px 0 0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .back-btn a {
+            background: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .back-btn a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="train-box">
+    <h2>{{ train.name }}</h2>
+    <div class="info"><strong>From:</strong> {{ train.source }} | <strong>To:</strong> {{ train.destination }}</div>
+    <div class="info"><strong>Total Seats:</strong> {{ train.seats }}</div>
+    <div class="info"><strong>Seats Available:</strong> {{ train.seats_available }}</div>
+
+    <h3>Route:</h3>
+    <div class="route">
+        {% for station in train.route.split(',') %}
+            <span class="station">{{ station.strip() }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="back-btn">
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

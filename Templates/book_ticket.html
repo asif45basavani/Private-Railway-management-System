@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Ticket</title>
+    <style>
+        body {
+            background: url('/static/mall.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 50px;
+        }
+        .form-box {
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1e8449;
+        }
+        .back-btn {
+            background-color: #2980b9;
+            margin-top: 20px;
+        }
+        .back-btn:hover {
+            background-color: #21618c;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+        .note {
+            font-size: 14px;
+            color: #f39c12;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>🎫 Book Ticket</h2>
+        <form method="POST" action="{{ url_for('payment', train_id=train['id']) }}">
+            <input type="text" name="train_name" value="{{ train['name'] }}" readonly>
+            <input type="text" name="passenger_name" placeholder="Passenger Name" required>
+            <input type="number" name="age" placeholder="Passenger Age" required>
+            <input type="text" name="email" placeholder="Passenger Email" required>
+            <input type="text" name="source" value="{{ train['source'] }}" readonly>
+            <input type="text" name="destination" value="{{ train['destination'] }}" readonly>
+            <div class="note">While paying ₹100, if you cancel the ticket, the amount will not be refunded.</div>
+            <button type="submit">Pay ₹100</button>
+        </form>
+        <form action="{{ url_for('dashboard') }}">
+            <button type="submit" class="back-btn">Back to Dashboard</button>
+        </form>
+    </div>
+</body>
+</html>

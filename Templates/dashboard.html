@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-ZN8UM6A3dd5HnEe3kE6dJz5Uu63VY5JXjM+3Hav7gHH4sOX5K5jRgXg0XP4D5gM9hxJNm1ER6UeJPhCkC2m/pw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("/static/mall.jpg");
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            backdrop-filter: blur(2px);
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        header h2 {
+            font-size: 36px;
+            margin: 0;
+            background: linear-gradient(to right, #00ffcc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            width: 280px;
+            padding: 14px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 17px;
+            text-decoration: none;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:nth-child(1) { background: linear-gradient(135deg, #28a745, #5fe070); }
+        .nav-links a:nth-child(2) { background: linear-gradient(135deg, #ff6f00, #ffa733); }
+        .nav-links a:nth-child(3) { background: linear-gradient(135deg, #00bcd4, #00e5ff); }
+        .nav-links a:nth-child(4) { background: linear-gradient(135deg, #8e24aa, #ce93d8); }
+        .nav-links a:nth-child(5) { background: linear-gradient(135deg, #f44336, #ef9a9a); }
+
+        .nav-links a:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 10px 40px;
+            background: rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .designer {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .designer img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #00ffcc;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .designer p {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #eaffea;
+        }
+
+        .social {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .social p {
+            font-size: 14px;
+            color: #e0f7fa;
+            margin-bottom: 5px;
+        }
+
+        .social a {
+            color: #fff;
+            margin: 0 8px;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .social a:hover {
+            color: #00ffcc;
+        }
+
+        @media screen and (max-width: 768px) {
+            .footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                width: 220px;
+            }
+
+            .social {
+                position: relative;
+                transform: none;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Welcome to Malnad Railway</h2>
+    </header>
+
+    <div class="main">
+        <div class="nav-links">
+            <a href="/search">Search Ticket</a>
+            <a href="/feedback">Feedback</a>
+            <a href="/profile">Profile</a>
+            <a href="/my_bookings">My Bookings</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="designer">
+            <img src="{{ url_for('static', filename='designer1.jpg') }}" alt="Designer 1">
+            <p>Mahamad Asif<br>371CS22015</p>
+        </div>
+
+        <div class="social">
+            <p>@MalnadRailway</p>
+            <p>
+                Visit us:
+                <a href="https://www.malnadrailway.com" target="_blank" style="color: #00ffcc; text-decoration: underline;">
+                    www.malnadrailway.com
+                </a>
+            </p>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/accounts/login/?hl=en"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+
+        <div class="designer">
+            <img src="{{ url_for('static', filename='designer2.jpg') }}" alt="Designer 2">
+            <p>Kishan<br>371CS22013</p>
+        </div>
+    </div>
+
+</body>
+</html>

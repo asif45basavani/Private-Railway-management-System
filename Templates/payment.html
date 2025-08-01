@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2c3e50, #3498db);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .card {
+            background-color: rgba(0,0,0,0.8);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 400px;
+        }
+        button {
+            padding: 12px;
+            background-color: #27ae60;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        .warning {
+            margin-top: 20px;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2> Payment</h2>
+        <p>payment page.</p>
+        <div class="warning">
+            ⚠️ You can't receive your amount if you cancel the ticket.
+        </div>
+        <form method="POST">
+            <button type="submit">Pay Now</button>
+        </form>
+    </div>
+</body>
+</html>

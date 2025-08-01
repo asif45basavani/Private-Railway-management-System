@@ -1,0 +1,67 @@
+<!-- templates/booking_success.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .success-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .tick-mark {
+            color: #27ae60;
+            font-size: 50px;
+        }
+        .train-info {
+            background: #e9f7fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .booking-details {
+            margin: 20px 0;
+            text-align: left;
+        }
+        .seats-remaining {
+            color: #e67e22;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-card">
+        <div class="tick-mark">✓</div>
+        <h2>Booking Confirmed!</h2>
+
+        <div class="train-info">
+            <h3>{{ train[1] }}</h3>
+            <p><strong>Route:</strong> {{ train[2] }} to {{ train[3] }}</p>
+            <p><strong>Departure:</strong> {{ train[6] }}</p>
+        </div>
+
+        <div class="booking-details">
+            <h3>Passenger Details</h3>
+            <p><strong>Name:</strong> {{ booking_details.passenger_name }}</p>
+            <p><strong>Age:</strong> {{ booking_details.age }}</p>
+            <p><strong>Email:</strong> {{ booking_details.email }}</p>
+            <p><strong>Travel Date:</strong> {{ booking_details.travel_date }}</p>
+        </div>
+
+        <p class="seats-remaining">Seats Remaining: {{ booking_details.seats_remaining }}</p>
+
+        <p>Your ticket has been booked successfully. A confirmation has been sent to your email.</p>
+        <a href="{{ url_for('dashboard') }}">Return to Dashboard</a>
+    </div>
+</body>
+</html>

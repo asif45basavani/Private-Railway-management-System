@@ -1,0 +1,90 @@
+<!-- templates/book.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Ticket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .booking-form {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .train-info {
+            background: #e9f7fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .seats-available {
+            color: #e67e22;
+            font-weight: bold;
+        }
+        .btn-book {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-book:hover {
+            background: #219653;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-form">
+        <div class="train-info">
+            <h2>Book Ticket: {{ train[1] }}</h2>
+            <p><strong>Route:</strong> {{ train[2] }} to {{ train[3] }}</p>
+            <p><strong>Departure:</strong> {{ train[6] }}</p>
+            <p class="seats-available">Seats Available: {{ seats_available }}</p>
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="passenger_name">Passenger Full Name:</label>
+                <input type="text" id="passenger_name" name="passenger_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" min="1" max="120" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email ID:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+
+
+            <button type="submit" class="btn-book">Confirm Booking</button>
+        </form>
+    </div>
+</body>
+</html>
